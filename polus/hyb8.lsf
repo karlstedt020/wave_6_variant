@@ -1,0 +1,18 @@
+#BSUB -J wave_hyb8
+#BSUB -q short
+#BSUB -W 00:15
+#BSUB -n 20
+#BSUB -R "span[hosts=1]"
+#BSUB -oo hyb8.out
+#BSUB -eo hyb8.err
+
+N=864
+K=10
+unset OMP_PLACES OMP_PROC_BIND
+export OMP_WAIT_POLICY=PASSIVE
+mkdir -p results/hyb8
+
+for L in 1 pi; do
+    OMP_NUM_THREADS=8 mpiexec -n 20 --map-by core --bind-to core ./wave_hyb $N $L $L $L $K -t 8 > results/hyb8/hyb_passive_L${L}_N${N}_p20_t8.txt
+done
+OMP_NUM_THREADS=4 mpiexec -n 20 --map-by core --bind-to core ./wave_hyb $N 1 1 1 $K -t 4 > results/hyb8/hyb_passive_L1_N${N}_p20_t4.txt

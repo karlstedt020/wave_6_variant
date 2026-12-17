@@ -1,0 +1,16 @@
+#BSUB -J wave_fix
+#BSUB -q short
+#BSUB -W 00:10
+#BSUB -n 20
+#BSUB -R "span[hosts=1]"
+#BSUB -oo hyb_fix.out
+#BSUB -eo hyb_fix.err
+
+N=864
+K=10
+unset OMP_PLACES OMP_PROC_BIND
+mkdir -p results/fix2
+
+for T in 2 4; do
+    OMP_NUM_THREADS=$T mpiexec -n 20 --map-by core --bind-to core ./wave_hyb $N 1 1 1 $K -t $T > results/fix2/hyb_core_L1_N${N}_p20_t$T.txt
+done

@@ -1,0 +1,25 @@
+#BSUB -J wave_cuda
+#BSUB -q normal
+#BSUB -W 00:30
+#BSUB -n 2
+#BSUB -R "span[hosts=1]"
+#BSUB -gpu "num=2:mode=exclusive_process"
+#BSUB -oo gpu.out
+#BSUB -eo gpu.err
+
+N=864
+K=10
+mkdir -p results
+
+for L in 1 pi; do
+    for P in 1 2; do
+        mpiexec -n $P ./wave_cuda $N $L $L $L $K > results/cuda_L${L}_N${N}_p$P.txt
+    done
+done
+
+for M in 128 256 512; do
+    for P in 1 2; do
+        mpiexec -n $P ./wave_cuda $M 1 1 1 20 0.02 > results/cuda_L1_N${M}_p$P.txt
+        mpiexec -n $P ./wave_cuda $M pi pi pi 20 0.06 > results/cuda_Lpi_N${M}_p$P.txt
+    done
+done

@@ -1,0 +1,20 @@
+#BSUB -J wave_omp
+#BSUB -q normal
+#BSUB -W 01:00
+#BSUB -n 20
+#BSUB -R "span[hosts=1]"
+#BSUB -oo cpu_omp.out
+#BSUB -eo cpu_omp.err
+
+N=864
+K=10
+export OMP_PLACES=cores
+export OMP_PROC_BIND=spread
+mkdir -p results
+
+for L in 1 pi; do
+    ./wave_seq $N $L $L $L $K > results/seq_L${L}_N$N.txt
+    for T in 20 40 80 160; do
+        OMP_NUM_THREADS=$T ./wave_omp $N $L $L $L $K -t $T > results/omp_L${L}_N${N}_t$T.txt
+    done
+done

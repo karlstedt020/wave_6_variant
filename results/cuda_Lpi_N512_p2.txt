@@ -1,0 +1,42 @@
+Variant 6 (x: periodic, y: Dirichlet, z: periodic)
+N = 512, Lx = 3.14159, Ly = 3.14159, Lz = 3.14159, K = 20, T = 0.06, tau = 0.003
+MPI processes = 2 (grid 2 x 1 x 1), GPU: Tesla P100-SXM2-16GB, visible GPUs per node = 2
+GPU memory used: 1.93 of 17.07 GB (11%)
+step   0  t = 0.000000  error = 2.449294e-16
+step   1  t = 0.003000  error = 1.925368e-10
+step   2  t = 0.006000  error = 7.701154e-10
+step   3  t = 0.009000  error = 1.732643e-09
+step   4  t = 0.012000  error = 3.079963e-09
+step   5  t = 0.015000  error = 4.811858e-09
+step   6  t = 0.018000  error = 6.928046e-09
+step   7  t = 0.021000  error = 9.428184e-09
+step   8  t = 0.024000  error = 1.231187e-08
+step   9  t = 0.027000  error = 1.557863e-08
+step  10  t = 0.030000  error = 1.922795e-08
+step  11  t = 0.033000  error = 2.325921e-08
+step  12  t = 0.036000  error = 2.767179e-08
+step  13  t = 0.039000  error = 3.246495e-08
+step  14  t = 0.042000  error = 3.763792e-08
+step  15  t = 0.045000  error = 4.318987e-08
+step  16  t = 0.048000  error = 4.911988e-08
+step  17  t = 0.051000  error = 5.542701e-08
+step  18  t = 0.054000  error = 6.211022e-08
+step  19  t = 0.057000  error = 6.916843e-08
+step  20  t = 0.060000  error = 7.660050e-08
+Max error over all layers: 7.660050e-08
+Host check of last layer: error = 7.660050e-08 (GPU: 7.660050e-08)
+Timing, s (max over processes):
+  init           2.1410
+  fill           0.0042
+  scheme         0.1043
+  error          0.0711
+  pack           0.0066
+  d2h            0.0111
+  h2d            0.0132
+  mpi            0.8996
+  reduce         0.2345
+Time: 1.2361 s
+  result d2h     0.3321
+  host check     0.5444
+  finalize       1.2856
+  total          4.6627

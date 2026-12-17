@@ -1,0 +1,25 @@
+Variant 6 (x: periodic, y: Dirichlet, z: periodic)
+N = 864, Lx = 3.14159, Ly = 3.14159, Lz = 3.14159, K = 10, T = 0.00909026, tau = 0.000909026
+MPI processes = 20 (grid 5 x 2 x 2), OpenMP threads per process = 4
+step   0  t = 0.000000  error = 1.831868e-15
+step   1  t = 0.000909  error = 1.271749e-11
+step   2  t = 0.001818  error = 5.086964e-11
+step   3  t = 0.002727  error = 1.144560e-10
+step   4  t = 0.003636  error = 2.034756e-10
+step   5  t = 0.004545  error = 3.179269e-10
+step   6  t = 0.005454  error = 4.578083e-10
+step   7  t = 0.006363  error = 6.231179e-10
+step   8  t = 0.007272  error = 8.138530e-10
+step   9  t = 0.008181  error = 1.030011e-09
+step  10  t = 0.009090  error = 1.271589e-09
+Max error over all layers: 1.271589e-09
+Timing, s (max over processes):
+  init           4.1609
+  fill           8.9501
+  scheme        18.8206
+  error         28.4087
+  halo          12.8634
+  reduce         9.7351
+Time: 69.9700 s
+  finalize       0.1788
+  total         74.1237

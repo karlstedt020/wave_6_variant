@@ -1,0 +1,21 @@
+#BSUB -J wave_mpi
+#BSUB -q normal
+#BSUB -W 01:30
+#BSUB -n 20
+#BSUB -R "span[hosts=1]"
+#BSUB -oo mpi.out
+#BSUB -eo mpi.err
+
+N=864
+K=10
+unset OMP_PLACES OMP_PROC_BIND
+mkdir -p results
+
+for L in 1 pi; do
+    for P in 1 2 4 8 16 20; do
+        mpiexec -n $P ./wave_mpi $N $L $L $L $K > results/mpi_L${L}_N${N}_p$P.txt
+    done
+    for T in 2 4; do
+        OMP_NUM_THREADS=$T mpiexec -n 20 --map-by core --bind-to core ./wave_hyb $N $L $L $L $K -t $T > results/hyb_L${L}_N${N}_p20_t$T.txt
+    done
+done

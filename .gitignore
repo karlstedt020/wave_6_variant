@@ -1,0 +1,8 @@
+wave_seq
+wave_omp
+wave_mpi
+wave_hyb
+wave_cuda
+*.o
+*.out
+*.err

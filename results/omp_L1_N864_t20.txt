@@ -1,0 +1,22 @@
+Variant 6 (x: periodic, y: Dirichlet, z: periodic)
+N = 864, Lx = 1, Ly = 1, Lz = 1, K = 10, T = 0.00289352, tau = 0.000289352, threads = 20
+step   0  t = 0.000000  error = 0.000000e+00
+step   1  t = 0.000289  error = 1.271749e-11
+step   2  t = 0.000579  error = 5.086964e-11
+step   3  t = 0.000868  error = 1.144560e-10
+step   4  t = 0.001157  error = 2.034756e-10
+step   5  t = 0.001447  error = 3.179270e-10
+step   6  t = 0.001736  error = 4.578086e-10
+step   7  t = 0.002025  error = 6.231181e-10
+step   8  t = 0.002315  error = 8.138531e-10
+step   9  t = 0.002604  error = 1.030011e-09
+step  10  t = 0.002894  error = 1.271589e-09
+Max error over all layers: 1.271589e-09
+Timing, s:
+  init           1.6386
+  fill           3.5784
+  scheme         7.9974
+  error         11.5087
+Time: 23.0845 s
+  finalize       0.2007
+  total         24.9239

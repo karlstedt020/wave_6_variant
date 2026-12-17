@@ -1,0 +1,18 @@
+#BSUB -J wave_xl
+#BSUB -q short
+#BSUB -W 00:25
+#BSUB -n 20
+#BSUB -R "span[hosts=1]"
+#BSUB -oo cpu_xl.out
+#BSUB -eo cpu_xl.err
+
+N=864
+K=10
+export OMP_PLACES=cores
+export OMP_PROC_BIND=spread
+mkdir -p results/xl
+
+./wave_seq $N 1 1 1 $K > results/xl/seq_L1_N$N.txt
+for T in 20 40 80 160; do
+    OMP_NUM_THREADS=$T ./wave_omp $N 1 1 1 $K -t $T > results/xl/omp_L1_N${N}_t$T.txt
+done

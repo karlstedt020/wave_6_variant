@@ -1,0 +1,23 @@
+#BSUB -J wave_pi
+#BSUB -q short
+#BSUB -W 00:25
+#BSUB -n 20
+#BSUB -R "span[hosts=1]"
+#BSUB -oo cpu_pi.out
+#BSUB -eo cpu_pi.err
+
+N=864
+K=10
+mkdir -p results/pi
+
+export OMP_PLACES=cores
+export OMP_PROC_BIND=spread
+./wave_seq $N pi pi pi $K > results/pi/seq_Lpi_N$N.txt
+for T in 20 40 80 160; do
+    OMP_NUM_THREADS=$T ./wave_omp $N pi pi pi $K -t $T > results/pi/omp_Lpi_N${N}_t$T.txt
+done
+
+unset OMP_PLACES OMP_PROC_BIND
+for T in 2 4; do
+    OMP_NUM_THREADS=$T mpiexec -n 20 --map-by core --bind-to core ./wave_hyb $N pi pi pi $K -t $T > results/pi/hyb_core_Lpi_N${N}_p20_t$T.txt
+done

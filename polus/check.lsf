@@ -1,0 +1,18 @@
+#BSUB -J wave_check
+#BSUB -q short
+#BSUB -W 00:10
+#BSUB -n 20
+#BSUB -R "span[hosts=1]"
+#BSUB -oo check.out
+#BSUB -eo check.err
+
+mkdir -p results/check
+
+mpicc -showme
+mpicxx -showme
+
+mpiexec -n 20 --report-bindings ./wave_mpi 64 > results/check/mpi_p20_N64.txt
+OMP_NUM_THREADS=8 mpiexec -n 20 --report-bindings ./wave_hyb 64 -t 8 > results/check/hyb_t8_N64.txt
+
+OMP_NUM_THREADS=8 OMP_PLACES=threads OMP_PROC_BIND=close mpiexec -n 20 --map-by core --bind-to core --report-bindings ./wave_hyb 864 1 1 1 10 -t 8 > results/check/hyb_core_t8.txt
+OMP_NUM_THREADS=8 mpiexec -n 20 --bind-to none ./wave_hyb 864 1 1 1 10 -t 8 > results/check/hyb_none_t8.txt

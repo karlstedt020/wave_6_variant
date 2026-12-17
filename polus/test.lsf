@@ -1,0 +1,16 @@
+#BSUB -J wave_test
+#BSUB -q short
+#BSUB -W 00:10
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -gpu "num=2:mode=exclusive_process"
+#BSUB -oo test.out
+#BSUB -eo test.err
+
+./wave_seq 64
+./wave_omp 64 -t 4
+mpiexec -n 4 ./wave_mpi 64
+OMP_NUM_THREADS=2 mpiexec -n 2 ./wave_hyb 64 -t 2
+mpiexec -n 1 ./wave_cuda 64
+mpiexec -n 2 ./wave_cuda 64
+mpiexec -n 2 ./wave_cuda 128 pi pi pi 20 0.06
